@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Book List</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        li {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 20px;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        img {
+            width: 100px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+
+        .read {
+            color: green;
+            background-color: #eaffea;
+            border: 2px solid green;
+        }
+
+        .not-read {
+            color: red;
+            background-color: #ffeaea;
+            border: 2px solid red;
+        }
+
+        .title {
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .author {
+            color: #333;
+            margin-top: 10px;
+        }
+
+        .status {
+            font-weight: bold;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>My Book List</h1>
+
+    <ul id="bookList"></ul>
+
+    <script>
+
+        // Create the books array
+        var books = [
+            {
+                title: 'The Design of EveryDay Things',
+                author: 'Don Norman',
+                alreadyRead: false,
+                image: 'https://covers.openlibrary.org/b/id/10512052-L.jpg'
+            },
+
+            {
+                title: 'The Most Human Human',
+                author: 'Brian Christian',
+                alreadyRead: true,
+                image: 'https://covers.openlibrary.org/b/id/8769681-L.jpg'
+            }
+        ];
+
+
+        // Get the <ul> element from the HTML
+        var bookList = document.getElementById("bookList");
+
+
+        // Loop through every book
+        books.forEach(function(book) {
+
+            // Create an <li> element
+            var li = document.createElement("li");
+
+
+            // Create the book cover image
+            var img = document.createElement("img");
+
+            img.src = book.image;
+            img.alt = book.title;
+
+
+            // Create a container for the book information
+            var bookInfo = document.createElement("div");
+
+
+            // Create the title
+            var title = document.createElement("div");
+
+            title.className = "title";
+            title.textContent = book.title;
+
+
+            // Create the author
+            var author = document.createElement("div");
+
+            author.className = "author";
+            author.textContent = "by " + book.author;
+
+
+            // Create the read status
+            var status = document.createElement("div");
+
+            status.className = "status";
+
+
+            // Check whether the book has been read
+            if (book.alreadyRead) {
+
+                li.className = "read";
+
+                status.textContent = "Already Read";
+
+            } else {
+
+                li.className = "not-read";
+
+                status.textContent = "Not Read Yet";
+            }
+
+
+            // Put title, author and status inside bookInfo
+            bookInfo.appendChild(title);
+            bookInfo.appendChild(author);
+            bookInfo.appendChild(status);
+
+
+            // Put the image and book information inside the <li>
+            li.appendChild(img);
+            li.appendChild(bookInfo);
+
+
+            // Put the <li> inside the <ul>
+            bookList.appendChild(li);
+
+        });
+
+    </script>
+
+</body>
+</html>
